@@ -1,0 +1,16 @@
+feature,test,statistic,p_value,effect_size,effect_name,median_churned,median_stayed,p_bonferroni,significant,strength
+failed_payments_6m,Mann-Whitney U,289759014.0,0.0,0.63671,AUC,1.0,0.0,0.0,True,small
+account_tenure_months,Mann-Whitney U,174605440.0,0.0,0.36759,AUC,24.0,37.0,0.0,True,small
+risk_segment,chi-square,1722.83939,0.0,0.13126,Cramer's V,,,0.0,True,small
+support_tickets_6m,Mann-Whitney U,288858625.0,0.0,0.60812,AUC,1.0,0.0,0.0,True,small
+days_since_last_login,Mann-Whitney U,256761861.5,0.0,0.56721,AUC,11.0,9.0,0.0,True,small
+monthly_transactions,Mann-Whitney U,213281000.5,0.0,0.44901,AUC,7.0,7.0,0.0,True,negligible
+auto_save_enabled,chi-square,169.09523,0.0,0.04112,Cramer's V,,,0.0,True,negligible
+monthly_spend_inr,Mann-Whitney U,208947502.5,0.0,0.47304,AUC,678.745,708.84,0.0,True,negligible
+has_savings_goal,chi-square,35.50471,0.0,0.01884,Cramer's V,,,0.0,True,negligible
+app_plan,chi-square,23.05382,1e-05,0.01528,Cramer's V,,,0.00015,True,negligible
+annual_income_inr,Mann-Whitney U,212755156.5,0.04263,0.49131,AUC,51571.5,52157.0,0.63948,False,negligible
+region,chi-square,4.66767,0.19781,0.00683,Cramer's V,,,1.0,False,negligible
+average_balance_inr,Mann-Whitney U,215307668.5,0.13155,0.49354,AUC,7325.26,7438.03,1.0,False,negligible
+employment_type,chi-square,2.61474,0.62421,0.00518,Cramer's V,,,1.0,False,negligible
+age,Mann-Whitney U,235049222.0,0.37474,0.49628,AUC,36.0,36.0,1.0,False,negligible
