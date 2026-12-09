@@ -1,0 +1,113 @@
+{
+  "rows_in": 100000,
+  "columns": 17,
+  "missing_before": {
+    "employment_type": 2540,
+    "annual_income_inr": 4555,
+    "app_plan": 1209,
+    "monthly_spend_inr": 3503,
+    "average_balance_inr": 4045,
+    "failed_payments_6m": 2063,
+    "days_since_last_login": 2386
+  },
+  "duplicates": {
+    "duplicate_rows": 0,
+    "duplicate_customer_ids": 0
+  },
+  "rows_dropped_missing_target": 0,
+  "invalid_values_set_to_missing": {
+    "age outside 18-100": 150,
+    "days_since_last_login > 365": 9
+  },
+  "missing_after_validation": {
+    "age": 150,
+    "employment_type": 2540,
+    "annual_income_inr": 4555,
+    "app_plan": 1209,
+    "monthly_spend_inr": 3503,
+    "average_balance_inr": 4045,
+    "failed_payments_6m": 2063,
+    "days_since_last_login": 2395
+  },
+  "outliers_iqr_1.5": {
+    "age": {
+      "lower_fence": 8.0,
+      "upper_fence": 64.0,
+      "outliers": 475
+    },
+    "annual_income_inr": {
+      "lower_fence": -23334.5,
+      "upper_fence": 134701.5,
+      "outliers": 4022
+    },
+    "account_tenure_months": {
+      "lower_fence": -36.0,
+      "upper_fence": 108.0,
+      "outliers": 0
+    },
+    "monthly_transactions": {
+      "lower_fence": 0.0,
+      "upper_fence": 16.0,
+      "outliers": 1110
+    },
+    "monthly_spend_inr": {
+      "lower_fence": -209.04,
+      "upper_fence": 1728.53,
+      "outliers": 2439
+    },
+    "average_balance_inr": {
+      "lower_fence": -3413.97,
+      "upper_fence": 19487.05,
+      "outliers": 5762
+    },
+    "failed_payments_6m": {
+      "lower_fence": -1.5,
+      "upper_fence": 2.5,
+      "outliers": 1854
+    },
+    "support_tickets_6m": {
+      "lower_fence": -1.5,
+      "upper_fence": 2.5,
+      "outliers": 3043
+    },
+    "days_since_last_login": {
+      "lower_fence": -7.5,
+      "upper_fence": 28.5,
+      "outliers": 2925
+    }
+  },
+  "imputed_with": {
+    "age": 36.0,
+    "annual_income_inr": 52124.0,
+    "monthly_spend_inr": 707.52,
+    "average_balance_inr": 7431.65,
+    "failed_payments_6m": 0.0,
+    "days_since_last_login": 9.0,
+    "employment_type": "Unknown",
+    "app_plan": "Unknown"
+  },
+  "capped_extreme_outliers_iqr_3": {
+    "annual_income_inr": {
+      "lower": 0.0,
+      "upper": 193965.0,
+      "rows_capped": 907
+    },
+    "monthly_spend_inr": {
+      "lower": 0.0,
+      "upper": 2455.11,
+      "rows_capped": 230
+    },
+    "average_balance_inr": {
+      "lower": 0.0,
+      "upper": 28074.93,
+      "rows_capped": 2086
+    }
+  },
+  "rows_out": 100000,
+  "missing_after_cleaning": 0,
+  "churn_rate": 0.05,
+  "churn_counts": {
+    "0": 95000,
+    "1": 5000
+  }
+}
