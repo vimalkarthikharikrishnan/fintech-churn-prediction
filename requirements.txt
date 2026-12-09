@@ -1,0 +1,9 @@
+# Runtime packages for the Streamlit app and the saved model. Exact versions: the model was saved with scikit-learn 1.9.1
+# and must be loaded with the same version. Tested on Python 3.12.
+# Notebooks, tests, MySQL and plotting packages are in requirements-dev.txt.
+streamlit==1.68.0
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0

@@ -1,0 +1,21 @@
+# Local MySQL for the cleaned dataset (Phase 7). Not deployed publicly.
+# Passwords are read from the git-ignored .env file (copy .env.example to .env first).
+#   docker compose up -d      start
+#   docker compose down       stop (data is kept in the named volume)
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: fintech_churn_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-fintech_churn}
+      MYSQL_USER: ${MYSQL_USER:-churn_app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-3306}:3306"   # localhost only
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
