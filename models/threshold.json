@@ -1,0 +1,53 @@
+{
+  "model": "Logistic Regression",
+  "threshold": 0.7305,
+  "criterion": "maximum F1 on out-of-fold predictions of the training rows",
+  "training_folds_at_threshold": {
+    "precision": 0.2171,
+    "recall": 0.2737,
+    "f1": 0.2421,
+    "flagged_share": 0.063
+  },
+  "challenger_f1_minus_final_paired_bootstrap": {
+    "Random Forest": {
+      "f1_minus_final_mean": -0.016,
+      "ci95": [
+        -0.0225,
+        -0.0096
+      ]
+    },
+    "Extra Trees": {
+      "f1_minus_final_mean": -0.015,
+      "ci95": [
+        -0.0217,
+        -0.0081
+      ]
+    }
+  },
+  "cost_sensitivity_illustrative": {
+    "2": {
+      "threshold": 0.9045,
+      "recall": 0.0645,
+      "precision": 0.4734,
+      "flagged_share": 0.0068
+    },
+    "5": {
+      "threshold": 0.7721,
+      "recall": 0.2205,
+      "precision": 0.2562,
+      "flagged_share": 0.043
+    },
+    "10": {
+      "threshold": 0.6567,
+      "recall": 0.38,
+      "precision": 0.1694,
+      "flagged_share": 0.1122
+    },
+    "20": {
+      "threshold": 0.5029,
+      "recall": 0.6358,
+      "precision": 0.1039,
+      "flagged_share": 0.306
+    }
+  }
+}
