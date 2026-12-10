@@ -34,6 +34,7 @@ python -m src.data_cleaning      # data/processed/validated.csv and clean.csv, r
 python -m src.train              # models/churn_model.joblib, models/model_info.json (about 4 minutes)
 python -m src.evaluate           # threshold, test metrics, importance, threshold table (about 25 seconds)
 python -m src.predict            # risk bands and reports/predictions/customer_risk.csv, one row per customer (committed, 7 MB)
+python -m src.chart_data         # small CSV files in reports/chart_data/ that the app's interactive charts read (committed, 60 KB)
 python -m pytest                  # 71 tests
 ```
 The notebooks in `notebooks/` tell the story of each step; run them top to bottom with Jupyter (`jupyter nbconvert --to notebook --execute --inplace notebooks/NN_name.ipynb`).
@@ -51,7 +52,7 @@ app/          Streamlit app (layout only)
 src/          cleaning, EDA and tests, features, training, evaluation, risk scoring, MySQL and app helpers
 notebooks/    01 cleaning, 02 EDA and tests, 03 features, 04 models, 05 evaluation, 06 risk scoring
 models/       saved model (about 3 KB), thresholds and risk-band cut-offs
-reports/      figures, metrics, threshold table (customer_risk.csv is the 100,000-row customer-level risk report)
+reports/      figures, chart_data (behind the app's interactive charts), metrics, threshold table (customer_risk.csv is the 100,000-row customer-level risk report)
 sql/          MySQL schema, checks and sample queries
 data/sample/  500-row sample
 tests/        71 tests
