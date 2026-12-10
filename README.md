@@ -4,7 +4,7 @@ Machine-learning project that predicts whether a savings-account customer will c
 using 100,000 customer records (5% churn). It covers data cleaning, EDA with statistical tests, a leakage-free preprocessing pipeline,
 three models, threshold selection, customer risk bands, a MySQL copy of the cleaned data and a Streamlit app.
 
-**Live app:** _link added after deployment_
+**Run the app:** `streamlit run app/streamlit_app.py` (see Quick start below). It loads only the saved model and result files.
 
 ## Results at a glance
 | | |
