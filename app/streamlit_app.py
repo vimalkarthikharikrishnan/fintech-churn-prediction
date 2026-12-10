@@ -14,6 +14,7 @@ import pandas as pd
 import streamlit as st
 
 from src import app_logic as al
+from src.app_charts import CHARTS, build_chart, permutation_chart
 from src.predict import BAND_ORDER, load_artifacts, predict_one
 
 st.set_page_config(page_title="Savings account churn risk", page_icon=None, layout="wide")
@@ -51,9 +52,9 @@ tab_score, tab_threshold, tab_charts, tab_insights = st.tabs(["Score a customer"
 with tab_score:
     form, result_col = st.columns([3, 2], gap="large")
     values = {}
-    with form:
+    with form, st.form("customer_form"):
         st.subheader("Customer details")
-        st.caption("The form starts with a typical customer. Change any value; the score updates straight away.")
+        st.caption("The form starts with a typical customer. Change any values, then click **Score customer**.")
         left, right = st.columns(2)
         number_names = list(al.NUMBER_INPUTS)
         for i, name in enumerate(number_names):
@@ -65,13 +66,14 @@ with tab_score:
         for i, (name, (label, options, default)) in enumerate(al.CATEGORY_INPUTS.items()):
             with (left if i % 2 == 0 else right):
                 values[name] = st.selectbox(label, options, index=options.index(default), key=name)
+        st.form_submit_button("Score customer", type="primary")  # inside a form the values above only update when this is clicked
 
     result = predict_one(al.build_record(values), model, cutoffs, means)
     with result_col:
         st.subheader("Result")
         band = result["risk_band"]
         BAND_STYLE[band](f"**{band} risk**")
-        st.metric("Risk score: model churn probability (0 to 1)", f"{result['churn_probability']:.2f}")
+        st.metric("Risk score: model churn probability (0 to 1)", f"{result['churn_probability']:.4f}")
         st.progress(min(max(result["churn_probability"], 0.0), 1.0))
         st.caption(f"Bands: Low below {cutoffs['medium']:.2f}, Medium from {cutoffs['medium']:.2f}, High from {cutoffs['high']:.2f}. "
                    "This is the model's churn-probability output. Because churners are weighted up during training, it runs high "
@@ -101,21 +103,25 @@ with tab_threshold:
     c1.metric("Customers flagged", f"{n['flagged']:,}", f"{row['flagged_share']:.1%} of customers", delta_color="off")
     c2.metric("Churners caught", f"{n['churners_caught']:,} of {n['churners']:,}", f"recall {row['recall']:.0%}", delta_color="off")
     c3.metric("Flagged who would churn", f"{n['flagged_who_would_churn']:,} of {n['flagged']:,}", f"precision {row['precision']:.0%}", delta_color="off")
-    st.write(f"This customer (score {result['churn_probability']:.2f}) would be **{'flagged' if result['churn_probability'] >= thr else 'not flagged'}** at this threshold.")
+    st.write(f"This customer (score {result['churn_probability']:.4f}) would be **{'flagged' if result['churn_probability'] >= thr else 'not flagged'}** at this threshold.")
     st.line_chart(table.set_index("threshold")[["recall", "precision", "flagged_share"]], height=300)
     st.caption("Figures come from out-of-fold predictions on the 80,000 training customers (the test rows were used once, in Insights). "
                "Per-10,000 counts assume the 5% churn rate of the dataset. Lower thresholds catch more churners but contact many more customers.")
 
 # ---------------------------------------------------------------- 3. charts
 with tab_charts:
-    figures = al.available_figures()
-    if not figures:
-        st.info("No figures found in reports/figures.")
+    st.caption("Interactive charts: hover over a bar, point or cell to see its exact values.")
+    choice = st.selectbox("Chart", list(CHARTS))
+    caption, _, options = CHARTS[choice]
+    feature = st.selectbox("Feature", options) if options else None
+    try:
+        panels = build_chart(choice, results, feature)
+    except FileNotFoundError:
+        st.info("Chart data not found. Run `python -m src.chart_data` to create it.")
     else:
-        titles = [t for _, t, _ in figures]
-        choice = st.selectbox("Chart", titles)
-        path, title, caption = figures[titles.index(choice)]
-        st.image(str(path), caption=caption, width="stretch")
+        for column, panel in zip(st.columns(len(panels)), panels):
+            column.altair_chart(panel, width="stretch")
+        st.caption(caption)
 
 # ---------------------------------------------------------------- 4. insights
 with tab_insights:
@@ -139,9 +145,8 @@ with tab_insights:
     st.caption("Low is less likely to churn, not safe: it still holds a large share of all churners because it is most of the customers.")
 
     st.subheader("What drives the score")
-    perm = results["permutation"].head(6)
-    st.bar_chart(perm.set_index("feature")["pr_auc_drop"], horizontal=True)
-    st.caption("Drop in PR-AUC on the test rows when one input is shuffled. Age, income, balance, spend, transactions and region add almost nothing.")
+    st.altair_chart(permutation_chart(results, top=6).properties(height=240), width="stretch")
+    st.caption("Drop in PR-AUC on the test rows when one input is shuffled (hover a bar for the exact value). Age, income, balance, spend, transactions and region add almost nothing.")
 
     st.subheader("Suggestions")
     st.markdown(

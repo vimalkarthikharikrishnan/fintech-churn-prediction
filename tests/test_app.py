@@ -36,9 +36,20 @@ def test_risky_customer_gets_high_band_and_drivers():
     for key, value in {"failed_payments_6m": 5, "support_tickets_6m": 4, "account_tenure_months": 3}.items():
         at.number_input(key=key).set_value(value)
     at.checkbox(key="auto_save_enabled").uncheck()
+    at.button[0].click()  # the "Score customer" button
     at = at.run()
     assert [e.value for e in at.error] == ["**High risk**"]
     assert any("Failed payments" in m.value for m in at.markdown)
+
+
+def test_score_button_exists_and_clicking_it_rescores():
+    at = run_app()
+    assert [b.label for b in at.button] == ["Score customer"]
+    before = next(m for m in at.metric if m.label.startswith("Risk score")).value
+    at.number_input(key="failed_payments_6m").set_value(5)
+    at.button[0].click()  # edit and click in the same run, as a form submit does in the browser
+    at = at.run()
+    assert next(m for m in at.metric if m.label.startswith("Risk score")).value != before
 
 
 def test_threshold_slider_changes_the_flagged_count():
