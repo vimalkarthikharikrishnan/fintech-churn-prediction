@@ -75,7 +75,7 @@ with tab_score:
         BAND_STYLE[band](f"**{band} risk**")
         st.metric("Risk score: model churn probability (0 to 1)", f"{result['churn_probability']:.4f}")
         st.progress(min(max(result["churn_probability"], 0.0), 1.0))
-        st.caption(f"Bands: Low below {cutoffs['medium']:.2f}, Medium from {cutoffs['medium']:.2f}, High from {cutoffs['high']:.2f}. "
+        st.caption(f"Bands: Low below {cutoffs['medium']:g}, Medium from {cutoffs['medium']:g} up to {cutoffs['high']:g}, High at {cutoffs['high']:g} and above. "
                    "This is the model's churn-probability output. Because churners are weighted up during training, it runs high "
                    "(average 0.42 in the data against 5% real churn), so use it to **rank** customers; the observed churn rate of the band below is the realistic figure.")
         st.write(al.band_message(band, observed))
