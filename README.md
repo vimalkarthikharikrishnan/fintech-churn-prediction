@@ -171,7 +171,7 @@ python -m src.db check
 python -m src.db queries
 ```
 
-- Tested on SQLite with `tests/test_db.py` (load, duplicate and invalid-value rejection, tamper detection, query files). The first run against the real MySQL container is still to be done and recorded here (`(unconfirmed)` until then).
+- Tested on SQLite with `tests/test_db.py` (load, duplicate and invalid-value rejection, tamper detection, query files). Run against the real MySQL 8.4 container on 2026-12-10: 100,000 rows loaded, 100,000 distinct customers, 5,000 churned (0.05), 0 invalid values, every column equal to `clean.csv`, "all checks passed". The full output is in [`docs/mysql_check_output.txt`](docs/mysql_check_output.txt).
 - PostgreSQL (optional): the same schema, checks and queries also ran on PostgreSQL 16 (100,000 rows loaded, every check passed, all queries returned the same results). Set `DB_KIND=postgresql` and the `POSTGRES_*` lines shown in `.env.example` (add `POSTGRES_SSLMODE=require` for a cloud database such as Neon), then use the same three commands. MySQL stays the primary target.
 - Instead of a separate `load_clean.sql` (`LOAD DATA LOCAL INFILE` needs a server flag), the load is done by `src/db.py`, which is simpler to test.
 

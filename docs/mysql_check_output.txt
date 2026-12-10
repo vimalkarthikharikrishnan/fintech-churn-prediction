@@ -1,0 +1,92 @@
+MySQL run on 2026-12-10 against the Docker container fintech_churn_mysql (mysql:8.4, 127.0.0.1:3306)
+/usr/sbin/mysqld  Ver 8.4.13
+
+== python -m src.db load ==
+loaded 100,000 rows into customers_clean
+
+== python -m src.db check ==
+
+row count and distinct customers
+ total_rows  distinct_customers
+     100000              100000
+
+churn count and rate
+ churned  churn_rate
+  5000.0        0.05
+
+invalid values (all should be 0)
+ age_under_18  negative_money  bad_target  bad_risk_segment
+          0.0             0.0         0.0               0.0
+
+category values present
+region  customers
+ Metro      31754
+Tier 2      28870
+Tier 1      27369
+ Rural      12007
+
+table against data/processed/clean.csv
+                                   check    csv database   ok
+                               row count 100000   100000 True
+                   distinct customer ids 100000   100000 True
+                       churned customers   5000     5000 True
+                       same customer ids   True     True True
+                  age: every value equal   True     True True
+               region: every value equal   True     True True
+      employment_type: every value equal   True     True True
+    annual_income_inr: every value equal   True     True True
+account_tenure_months: every value equal   True     True True
+             app_plan: every value equal   True     True True
+         risk_segment: every value equal   True     True True
+ monthly_transactions: every value equal   True     True True
+    monthly_spend_inr: every value equal   True     True True
+  average_balance_inr: every value equal   True     True True
+   failed_payments_6m: every value equal   True     True True
+   support_tickets_6m: every value equal   True     True True
+days_since_last_login: every value equal   True     True True
+     has_savings_goal: every value equal   True     True True
+    auto_save_enabled: every value equal   True     True True
+            churn_90d: every value equal   True     True True
+
+all checks passed
+
+== python -m src.db queries ==
+
+overall churn rate
+ customers  churned  churn_pct
+    100000   5000.0        5.0
+
+churn by risk segment
+risk_segment  customers  churn_pct
+        High      12938      12.34
+      Medium      39190       4.40
+         Low      47872       3.51
+
+churn by number of failed payments (6 months)
+ failed_payments_6m  customers  churn_pct
+                  0      72092       3.46
+                  1      20581       6.57
+                  2       5473      12.77
+                  3       1419      20.23
+                  4        347      36.31
+                  5         75      48.00
+                  6          9      44.44
+                  7          4     100.00
+
+churn by tenure band
+         tenure_band  customers  churn_pct
+1) 12 months or less      16694       8.61
+  2) 13 to 36 months      33282       5.94
+   3) over 36 months      50024       3.17
+
+auto-save and support tickets together
+ auto_save_enabled           tickets  customers  churn_pct
+                 0       0-1 tickets      56493       4.82
+                 0 2 or more tickets       7577      12.05
+                 1       0-1 tickets      31669       3.20
+                 1 2 or more tickets       4261       8.26
+
+average profile of churned and retained customers
+ churn_90d  customers  avg_tenure_months  avg_failed_payments  avg_tickets  avg_days_since_login
+         0      95000               36.9                 0.35         0.55                  10.9
+         1       5000               27.4                 0.87         0.99                  12.9
